@@ -355,8 +355,10 @@
           '<span class="badge"></span>' +
           '<h2 class="h2 q"></h2>' +
           '</div>' +
+          '<div class="game-body">' +
           '<div class="mid"></div>' +
           '<div class="opts"></div>' +
+          '</div>' +
           '</div>'
         );
         var badge = node.querySelector('.badge');
@@ -422,7 +424,8 @@
       var cols = shuffle(GAME_COLORS);
       return {
         say: fmt(t().g1Say, { shape: t().shapeNames[target] }),
-        mid: '',
+        mid: '<div class="target">' + shapeSVG(target, SHAPE_COLORS[target]) +
+             '<span class="target-name">' + t().shapeNames[target] + '</span></div>',
         optionClass: 'grid3',
         options: list.map(function (s, k) {
           return { html: shapeSVG(s, cols[k]), ok: s === target };
