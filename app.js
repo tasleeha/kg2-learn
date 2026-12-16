@@ -1,5 +1,7 @@
-/* تعلّم مع سعيد — درس KG2: الأشكال والأرقام | Learn with Saeed — KG2: shapes & numbers
-   Vanilla JS. No build step, no external requests except the optional web font. */
+/* تعلّم مع نور — درس KG2: الأشكال والأرقام | Learn with Nour — KG2: shapes & numbers
+   Vanilla JS. No build step. Every spoken line is a recorded clip in audio/<lang>.mp3
+   (a single sprite per language, indexed by audio/times.json), so the lesson never
+   depends on the voices installed on the phone. */
 (function () {
   'use strict';
 
@@ -9,20 +11,20 @@
   var SHAPE_COLORS = { circle: '#FF7A6B', square: '#4EA8FF', triangle: '#57D9A3', rectangle: '#FFC94A' };
   var GAME_COLORS = ['#FF7A6B', '#4EA8FF', '#57D9A3', '#FFC94A', '#A78BFA', '#FF9F45'];
 
+  var PRAISE_IDS = ['praise_1', 'praise_2', 'praise_3', 'praise_4'];
+  var RETRY_IDS = ['retry_1', 'retry_2', 'retry_3'];
+
   var TXT = {
     ar: {
-      code: 'ar-EG',
       next: 'التالي',
       start: 'يلا نبدأ',
       again: 'العب تاني',
       langBtn: 'EN',
       shapeNames: { circle: 'دايرة', square: 'مربع', triangle: 'مثلث', rectangle: 'مستطيل' },
       numWords: ['', 'واحد', 'اتنين', 'تلاتة', 'أربعة', 'خمسة', 'ستة', 'سبعة', 'تمانية', 'تسعة', 'عشرة'],
-      praise: ['أحسنت!', 'برافو!', 'شاطر!', 'جميل جداً!'],
-      retry: ['قربت خالص، جرب تاني', 'حاول تاني، إنت شاطر', 'مش مشكلة، جرب كمان مرة'],
       welcomeTitle: 'هيا نتعلم',
       welcomeSub: 'الأشكال والأرقام',
-      welcomeSay: 'أهلاً بيك! أنا سعيد. هنلعب مع بعض ونتعلم الأشكال والأرقام. دوس على الزرار الأخضر علشان نبدأ.',
+      welcomeSay: 'أهلاً بيك! أنا نور. هنلعب مع بعض ونتعلم الأشكال والأرقام.',
       introSay: {
         circle: 'ده دايرة. الدايرة مدورة زي الكورة. دوس على الدايرة.',
         square: 'ده مربع. المربع عنده أربع أضلاع زي الشباك. دوس على المربع.',
@@ -44,24 +46,23 @@
       learned: 'اتعلمت',
       numbersLabel: 'من 1 لـ 10',
       parentTitle: 'للوالد أو الوالدة',
-      parentBody: 'الدرس بيشتغل على أي موبايل من غير تحميل. الصوت من المتصفح نفسه: زرار EN بيغيّر اللغة، وزرار السماعة بيعيد الكلام. مفيش إعلانات ولا روابط خارجية.',
-      noVoice: 'صوت عربي مش متاح على الجهاز ده، الكلام مكتوب على الشاشة.',
+      parentBody: 'الدرس بيشتغل على أي موبايل من غير تحميل. الصوت كله مسجّل وجاهز، فمش محتاج أي صوت على الجهاز: زرار EN بيغيّر اللغة، وزرار السماعة بيعيد الكلام، والكلام مكتوب تحت على الشاشة.',
       home: 'من الأول',
-      repeat: 'اسمع تاني'
+      repeat: 'اسمع تاني',
+      soundOn: 'الصوت شغال',
+      noSound: 'الصوت مش شغال — الكلام مكتوب على الشاشة',
+      tapSun: 'دوس عليّ'
     },
     en: {
-      code: 'en-US',
+      langBtn: 'ع',
       next: 'Next',
       start: "Let's start",
       again: 'Play again',
-      langBtn: 'ع',
       shapeNames: { circle: 'circle', square: 'square', triangle: 'triangle', rectangle: 'rectangle' },
       numWords: ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'],
-      praise: ['Great job!', 'Well done!', 'Awesome!', 'You did it!'],
-      retry: ['Almost! Try again', 'Nice try, you can do it', 'Not that one. Try again'],
       welcomeTitle: "Let's learn",
       welcomeSub: 'Shapes and numbers',
-      welcomeSay: 'Hi! I am Saeed. We will play and learn shapes and numbers. Tap the green button to start.',
+      welcomeSay: 'Hi! I am Nour. We will play and learn shapes and numbers.',
       introSay: {
         circle: 'This is a circle. A circle is round like a ball. Tap the circle.',
         square: 'This is a square. A square has four sides like a window. Tap the square.',
@@ -83,10 +84,12 @@
       learned: 'You learned',
       numbersLabel: '1 to 10',
       parentTitle: 'For the parent',
-      parentBody: 'This lesson runs on any phone with no download. The voice comes from the browser itself: the EN button switches language and the speaker button repeats the instruction. No ads and no outside links.',
-      noVoice: 'No Arabic voice on this device, so the words are shown on screen.',
+      parentBody: 'This lesson runs on any phone with no download. Every line is a recorded clip, so it never needs a voice on the device: the EN button switches language, the speaker button repeats the line, and the words are written under the screen.',
       home: 'Start over',
-      repeat: 'Say it again'
+      repeat: 'Say it again',
+      soundOn: 'Sound is on',
+      noSound: 'Sound is off — the words are written on screen',
+      tapSun: 'Tap me'
     }
   };
 
@@ -94,7 +97,7 @@
 
   /* ------------------------------------------------------------------ dom */
 
-  var stage, foot, btnNext, btnLang, btnRepeat, btnHome, starCountEl;
+  var stage, foot, btnNext, btnLang, btnRepeat, btnHome, starCountEl, captionEl;
   var nextEnabled = false;
   var currentScreen = null;
 
@@ -120,8 +123,139 @@
     d.innerHTML = String(html).trim();
     return d.firstElementChild;
   }
+  function nowMs() { return (window.performance && performance.now) ? performance.now() : Date.now(); }
 
   /* ----------------------------------------------------------------- audio */
+  /* One MP3 per language holds every line back to back; times.json says where
+     each line starts and how long it runs. Nothing here touches the voices
+     installed on the phone. */
+
+  var AUDIO_DIR = '';
+  var AUDIO_FILES = { ar: 'ar.mp3', en: 'en.mp3' };
+  var CLIPS = null;   // { ar: { id: [startMs, durMs, text] }, en: { ... } }
+  var els = {};
+  var token = 0;
+  var pending = null; // a line the browser refused to play before the first tap
+  var lastLine = null; // what was said last, for the speaker button
+
+  function audioEl(lang) {
+    if (!els[lang]) {
+      var a = document.createElement('audio');
+      a.preload = 'auto';
+      a.setAttribute('playsinline', '');
+      a.setAttribute('webkit-playsinline', '');
+      a.src = AUDIO_DIR + AUDIO_FILES[lang];
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      els[lang] = a;
+    }
+    return els[lang];
+  }
+
+  function loadClips(cb) {
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', 'times.json', true);
+    xhr.onload = function () {
+      try { CLIPS = JSON.parse(xhr.responseText); } catch (e) { CLIPS = null; }
+      cb();
+    };
+    xhr.onerror = function () { CLIPS = null; cb(); };
+    xhr.send();
+  }
+
+  function clipOf(lang, id) {
+    return (CLIPS && CLIPS[lang]) ? CLIPS[lang][id] : null;
+  }
+
+  function setCaption(text) {
+    if (!captionEl) return;
+    if (!text) { captionEl.textContent = ''; captionEl.classList.remove('on'); return; }
+    captionEl.textContent = text;
+    captionEl.classList.add('on');
+  }
+
+  function stopAudio() {
+    token += 1;
+    Object.keys(els).forEach(function (k) { try { els[k].pause(); } catch (e) {} });
+  }
+
+  /* Play a line id, or a list of ids one after another. opts.onDone runs when
+     the last one has finished (or straight away when there is no audio). */
+  function playLine(ids, opts) {
+    opts = opts || {};
+    var lang = opts.lang || state.lang;
+    var list = [].concat(ids);
+    stopAudio();
+    var my = token;
+    lastLine = list;
+
+    var words = [];
+    list.forEach(function (id) { var c = clipOf(lang, id); if (c && c[2]) words.push(c[2]); });
+    setCaption(words.join(' '));
+
+    var i = 0;
+    function finish() { if (opts.onDone) opts.onDone(); }
+
+    if (!state.sound || !CLIPS || !CLIPS[lang]) {
+      if (opts.onDone) setTimeout(finish, 800);
+      return;
+    }
+
+    var a = audioEl(lang);
+    function step() {
+      if (my !== token) return;
+      if (i >= list.length) { finish(); return; }
+      var c = clipOf(lang, list[i]);
+      if (!c) { i += 1; step(); return; }
+      var start = c[0] / 1000;
+      var dur = c[1] / 1000;
+      var moved = false;
+      var nextUp = function () { if (moved) return; moved = true; i += 1; step(); };
+      var begin = function () {
+        if (my !== token) return;
+        var p = a.play();
+        if (p && p.catch) { p.catch(function () { pending = list.slice(i); }); }
+        var t0 = nowMs();
+        (function tick() {
+          if (my !== token) return;
+          if (a.currentTime - start >= dur - 0.04) { nextUp(); return; }
+          if ((nowMs() - t0) / 1000 >= dur + 0.45) { nextUp(); return; }
+          requestAnimationFrame(tick);
+        })();
+      };
+      var seeked = false;
+      var afterSeek = function () {
+        if (seeked) return; seeked = true;
+        a.removeEventListener('seeked', afterSeek);
+        begin();
+      };
+      var doSeek = function () {
+        a.addEventListener('seeked', afterSeek);
+        try { a.currentTime = start; } catch (e) { afterSeek(); return; }
+        setTimeout(afterSeek, 350);
+      };
+      if (a.readyState >= 1) {
+        doSeek();
+      } else {
+        var onMeta = function () { a.removeEventListener('loadedmetadata', onMeta); doSeek(); };
+        a.addEventListener('loadedmetadata', onMeta);
+        try { a.load(); } catch (e) {}
+      }
+    }
+    step();
+  }
+
+  /* The phone may refuse to make a sound until it has been touched once.
+     Keep the line and play it on the first tap. */
+  function unlockAudio() {
+    if (pending) {
+      var line = pending;
+      pending = null;
+      playLine(line);
+    }
+  }
+
+  /* ------------------------------------------------------------- effects */
 
   var actx = null;
   function ac() {
@@ -156,46 +290,6 @@
   function goodSound() { beep([[523, 0.14], [659, 0.14], [784, 0.22]]); }
   function softSound() { beep([[330, 0.16], [294, 0.2]]); }
   function popSound() { beep([[700, 0.1]]); }
-
-  /* ---------------------------------------------------------------- speech */
-
-  var voices = [];
-  function loadVoices() {
-    try { voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : []; } catch (e) { voices = []; }
-  }
-  function voiceFor(code) {
-    var p = String(code).slice(0, 2).toLowerCase();
-    var list = voices.filter(function (v) { return String(v.lang || '').toLowerCase().indexOf(p) === 0; });
-    if (!list.length) return null;
-    var nice = list.filter(function (v) { return /google|maged|majed|natural|siri|hoda|naayf/i.test(v.name); });
-    return nice[0] || list[0];
-  }
-  function hasVoice(code) { return !!voiceFor(code); }
-
-  function speak(text, codeOverride) {
-    if (!state.sound || !text) return;
-    if (!window.speechSynthesis || typeof window.SpeechSynthesisUtterance !== 'function') return;
-    var code = codeOverride || t().code;
-    var fire = function () {
-      try {
-        var u = new SpeechSynthesisUtterance(text);
-        var v = voiceFor(code);
-        if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = code; }
-        u.rate = 0.92;
-        u.pitch = 1.05;
-        u.volume = 1;
-        window.speechSynthesis.speak(u);
-      } catch (e) {}
-    };
-    try {
-      if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
-        window.speechSynthesis.cancel();
-        setTimeout(fire, 70);
-      } else {
-        fire();
-      }
-    } catch (e) {}
-  }
 
   /* --------------------------------------------------------------- drawing */
 
@@ -309,7 +403,7 @@
           '</div>'
         );
       },
-      say: function () { return t().introSay[kind]; }
+      say: function () { return 'intro_' + kind; }
     };
   }
 
@@ -333,7 +427,7 @@
           '</div>'
         );
       },
-      say: function () { return t().numbersSay; }
+      say: function () { return 'numbers_say'; }
     };
   }
 
@@ -377,14 +471,14 @@
           opts.innerHTML = r.options.map(function (o) {
             return '<button class="tile' + (o.cls ? ' ' + o.cls : '') + '" data-act="pick" data-ok="' + (o.ok ? '1' : '0') + '">' + o.html + '</button>';
           }).join('');
-          speak(r.say);
+          playLine(r.say);
         }
 
         node._paint = paint;
         paint();
         return node;
       },
-      say: function () { return rounds[0].say; },
+      say: function () { return rounds[i] ? rounds[i].say : rounds[0].say; },
       onPick: function (btn) {
         if (solved) return;
         var ok = btn.getAttribute('data-ok') === '1';
@@ -395,13 +489,13 @@
           Array.prototype.forEach.call(btn.parentNode.children, function (b) { b.disabled = true; });
           celebrate();
           addStar(1);
-          speak(pick(t().praise));
+          playLine(pick(PRAISE_IDS));
           setNext(true);
         } else {
           softSound();
           btn.classList.add('is-wrong');
           setTimeout(function () { btn.classList.remove('is-wrong'); }, 600);
-          speak(pick(t().retry));
+          playLine(pick(RETRY_IDS));
         }
       },
       onNext: function () {
@@ -423,7 +517,7 @@
       var list = shuffle([target].concat(others));
       var cols = shuffle(GAME_COLORS);
       return {
-        say: fmt(t().g1Say, { shape: t().shapeNames[target] }),
+        say: 'g1_' + target,
         mid: '<div class="target">' + shapeSVG(target, SHAPE_COLORS[target]) +
              '<span class="target-name">' + t().shapeNames[target] + '</span></div>',
         optionClass: 'grid3',
@@ -444,7 +538,7 @@
         return { html: '<span class="numbtn">' + v + '</span>', ok: v === n, cls: 'numtile' };
       });
       return {
-        say: t().g2Say,
+        say: 'g2_say',
         mid: '<div class="apples">' + apples + '</div>',
         optionClass: 'grid3',
         options: options
@@ -471,7 +565,7 @@
       var list = shuffle([p.answer].concat(others));
       var ocols = shuffle(GAME_COLORS);
       return {
-        say: t().g3Say,
+        say: 'g3_say',
         mid: '<div class="pattern">' + seqHTML + '</div>',
         optionClass: 'grid3',
         options: list.map(function (s, k) {
@@ -479,6 +573,10 @@
         })
       };
     });
+  }
+
+  function starLine(n) {
+    return (n >= 1 && n <= 12) ? 'stars_' + n : 'stars_many';
   }
 
   function finishScreen() {
@@ -503,7 +601,7 @@
           '</div>'
         );
       },
-      say: function () { return fmt(t().finishSay, { n: state.stars }); }
+      say: function () { return ['finish_a', starLine(state.stars)]; }
     };
   }
 
@@ -515,19 +613,17 @@
         var minis = SHAPES.map(function (s) {
           return '<span class="mini">' + shapeSVG(s, SHAPE_COLORS[s]) + '</span>';
         }).join('');
-        var warn = (state.lang === 'ar' && voices.length && !hasVoice('ar-EG'))
-          ? '<p class="warn">' + t().noVoice + '</p>' : '';
         return el(
           '<div class="screen welcome">' +
-          '<div class="mascot">' + sunSVG() + '</div>' +
+          '<button class="mascot" data-act="hello" aria-label="' + t().tapSun + '">' + sunSVG() +
+          '<span class="mascot-hint">' + t().tapSun + '</span></button>' +
           '<h1 class="h1">' + t().welcomeTitle + '</h1>' +
           '<p class="sub">' + t().welcomeSub + '</p>' +
           '<div class="minis">' + minis + '</div>' +
-          warn +
           '</div>'
         );
       },
-      say: function () { return t().welcomeSay; },
+      say: function () { return 'welcome'; },
       nextLabel: function () { return t().start; }
     },
     introScreen('circle'),
@@ -556,7 +652,8 @@
     setNext(!s.startLocked);
     setNextLabel(s.nextLabel ? s.nextLabel() : t().next);
     foot.classList.toggle('hidden', !!s.hideNext);
-    if (s.say) speak(s.say());
+    if (s.say) playLine(s.say());
+    else setCaption('');
   }
 
   function restart() {
@@ -571,6 +668,7 @@
     btnLang.textContent = TXT[lang].langBtn;
     btnRepeat.setAttribute('aria-label', TXT[lang].repeat);
     btnHome.setAttribute('aria-label', TXT[lang].home);
+    audioEl(lang);
     screens = makeScreens();
     go(state.idx);
   }
@@ -580,6 +678,7 @@
   function bind() {
     stage = document.getElementById('stage');
     foot = document.getElementById('foot');
+    captionEl = document.getElementById('caption');
     btnNext = document.getElementById('btnNext');
     btnLang = document.getElementById('btnLang');
     btnRepeat = document.getElementById('btnRepeat');
@@ -588,6 +687,16 @@
 
     btnNext.addEventListener('click', function () {
       if (!nextEnabled) return;
+      // On the first screen, if the phone blocked the greeting until it was
+      // touched, say it now and then move on.
+      if (currentScreen && currentScreen.id === 'welcome' && pending) {
+        pending = null;
+        var moved = false;
+        var advance = function () { if (moved) return; moved = true; go(1); };
+        playLine('welcome', { onDone: advance });
+        setTimeout(advance, 12000);
+        return;
+      }
       if (currentScreen && currentScreen.onNext) { currentScreen.onNext(); return; }
       go(state.idx + 1);
     });
@@ -599,7 +708,8 @@
 
     btnRepeat.addEventListener('click', function () {
       ac();
-      if (currentScreen && currentScreen.say) speak(currentScreen.say());
+      var line = lastLine || (currentScreen && currentScreen.say && currentScreen.say());
+      if (line) playLine(line);
     });
 
     btnHome.addEventListener('click', function () {
@@ -613,6 +723,11 @@
       var act = btn.getAttribute('data-act');
       ac();
 
+      if (act === 'hello') {
+        pending = null;
+        playLine('welcome');
+        return;
+      }
       if (act === 'pick' && currentScreen && currentScreen.onPick) {
         currentScreen.onPick(btn);
         return;
@@ -624,7 +739,7 @@
         void btn.offsetWidth;
         btn.classList.add('tapped');
         celebrate();
-        speak(fmt(t().tapPraise, { shape: t().shapeNames[kind] }));
+        playLine('tap_' + kind);
         return;
       }
       if (act === 'num') {
@@ -633,7 +748,7 @@
         btn.classList.remove('tapped');
         void btn.offsetWidth;
         btn.classList.add('tapped');
-        speak(t().numWords[n]);
+        playLine('num_' + n);
         return;
       }
       if (act === 'again') {
@@ -641,18 +756,13 @@
         return;
       }
     });
-
-    if (window.speechSynthesis) {
-      loadVoices();
-      window.speechSynthesis.onvoiceschanged = function () {
-        loadVoices();
-        if (state.idx === 0) go(0);
-      };
-    }
   }
 
   document.addEventListener('DOMContentLoaded', function () {
     bind();
-    go(0);
+    loadClips(function () {
+      audioEl(state.lang);
+      go(0);
+    });
   });
 })();

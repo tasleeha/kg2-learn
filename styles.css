@@ -157,7 +157,37 @@ body {
 
 /* ------------------------------------------------------------------ welcome */
 
-.mascot { width: clamp(90px, 24vmin, 150px); height: clamp(90px, 24vmin, 150px); animation: float 3.4s ease-in-out infinite; }
+.mascot {
+  width: clamp(90px, 24vmin, 150px);
+  animation: float 3.4s ease-in-out infinite;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.mascot .svg { width: clamp(80px, 21vmin, 130px); height: clamp(80px, 21vmin, 130px); display: block; }
+.mascot-hint { font-size: clamp(11px, 2.8vmin, 14px); font-weight: 700; color: var(--ink-soft); }
+
+/* the spoken line, written out: the fallback when sound is off */
+.caption {
+  margin: 0;
+  padding: 2px 18px 6px;
+  min-height: 1.2em;
+  text-align: center;
+  font-size: clamp(11px, 2.9vmin, 15px);
+  font-weight: 600;
+  line-height: 1.35;
+  color: #8C7A5E;
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+.caption.on { opacity: 1; }
 
 .minis {
   display: flex;
