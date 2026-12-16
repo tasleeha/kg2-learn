@@ -203,7 +203,7 @@ body {
 
 /* ------------------------------------------------------------------ numbers */
 
-.range { color: var(--ink-soft); font-weight: 700; }
+.range { color: var(--ink-soft); font-weight: 700; direction: ltr; unicode-bidi: isolate; display: inline-block; }
 
 .numgrid {
   display: grid;
