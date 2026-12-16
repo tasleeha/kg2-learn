@@ -42,7 +42,12 @@
       g3Title: 'كمّل النمط',
       g3Say: 'بص على الشكل اللي جاي في الآخر. دوس على الشكل اللي يكمل النمط.',
       finishTitle: 'خلصت الدرس!',
-      finishSay: 'شاطر جداً! اتعلمت الأشكال والأرقام، وخدت {n} نجوم.',
+      finishSay: 'شاطر جداً! اتعلمت الأشكال والأرقام، وخدت {s}.',
+      starWords: {
+        1: 'نجمة واحدة', 2: 'نجمتين', 3: 'تلات نجوم', 4: 'أربع نجوم', 5: 'خمس نجوم',
+        6: 'ست نجوم', 7: 'سبع نجوم', 8: 'تمان نجوم', 9: 'تسع نجوم', 10: 'عشر نجوم',
+        11: 'حداشر نجمة', 12: 'اتناشر نجمة', many: 'نجوم كتير'
+      },
       learned: 'اتعلمت',
       numbersLabel: 'من 1 لـ 10',
       parentTitle: 'للوالد أو الوالدة',
@@ -80,7 +85,12 @@
       g3Title: 'Finish the pattern',
       g3Say: 'Look at the last empty place. Tap the shape that finishes the pattern.',
       finishTitle: 'You finished!',
-      finishSay: 'Great job! You learned the shapes and the numbers. You got {n} stars.',
+      finishSay: 'Great job! You learned the shapes and the numbers. You got {s}.',
+      starWords: {
+        1: 'one star', 2: 'two stars', 3: 'three stars', 4: 'four stars', 5: 'five stars',
+        6: 'six stars', 7: 'seven stars', 8: 'eight stars', 9: 'nine stars', 10: 'ten stars',
+        11: 'eleven stars', 12: 'twelve stars', many: 'lots of stars'
+      },
       learned: 'You learned',
       numbersLabel: '1 to 10',
       parentTitle: 'For the parent',
@@ -343,18 +353,26 @@
       '</svg>';
   }
 
+
+  function starSVG() {
+    return '<svg class="star" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<path d="M12 2.4l2.95 5.98 6.6.96-4.78 4.66 1.13 6.57L12 17.47l-5.9 3.1 1.13-6.57L2.45 9.34l6.6-.96z" ' +
+      'fill="#FFC12E" stroke="#E39A00" stroke-width="1.2" stroke-linejoin="round"/>' +
+      '</svg>';
+  }
+
   /* -------------------------------------------------------------- feedback */
 
   function celebrate() {
     var wrap = document.createElement('div');
     wrap.className = 'sparkles';
-    var marks = ['⭐', '✨', '⭐', '💫'];
     for (var i = 0; i < 12; i++) {
       var s = document.createElement('span');
-      s.textContent = pick(marks);
+      s.innerHTML = starSVG();
       s.style.left = (6 + rnd(88)) + '%';
       s.style.animationDelay = (rnd(220) / 1000) + 's';
-      s.style.fontSize = (18 + rnd(20)) + 'px';
+      s.style.width = (16 + rnd(18)) + 'px';
+      s.style.height = s.style.width;
       wrap.appendChild(s);
     }
     stage.appendChild(wrap);
@@ -579,6 +597,11 @@
     return (n >= 1 && n <= 12) ? 'stars_' + n : 'stars_many';
   }
 
+  function starWord(n) {
+    var w = t().starWords;
+    return (n >= 1 && n <= 12) ? w[n] : w.many;
+  }
+
   function finishScreen() {
     return {
       id: 'finish',
@@ -588,12 +611,12 @@
           return '<span class="learned-chip">' + shapeSVG(s, SHAPE_COLORS[s]) + '<b>' + t().shapeNames[s] + '</b></span>';
         }).join('');
         var stars = '';
-        for (var i = 0; i < Math.min(state.stars, 12); i++) stars += '⭐';
+        for (var i = 0; i < Math.min(state.stars, 12); i++) stars += starSVG();
         return el(
           '<div class="screen finish">' +
           '<div class="stars-big">' + stars + '</div>' +
           '<h1 class="h1">' + t().finishTitle + '</h1>' +
-          '<p class="sub">' + fmt(t().finishSay, { n: state.stars }) + '</p>' +
+          '<p class="sub">' + fmt(t().finishSay, { s: starWord(state.stars) }) + '</p>' +
           '<div class="learned">' + chips + '</div>' +
           '<div class="learned"><span class="learned-chip wide"><span class="numeral small">1 2 3 4 5 6 7 8 9 10</span></span></div>' +
           '<button class="again" data-act="again">' + t().again + '</button>' +
