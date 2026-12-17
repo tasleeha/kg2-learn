@@ -381,6 +381,13 @@ body {
   cursor: pointer;
 }
 .again:active { transform: translateY(3px); box-shadow: 0 3px 0 #D99A16; }
+a.again { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+a.nextlesson {
+  background: linear-gradient(180deg, #5FB8FF, #3E9BEE);
+  color: #FFFFFF;
+  box-shadow: 0 6px 0 #2A7BC0;
+}
+a.nextlesson:active { box-shadow: 0 3px 0 #2A7BC0; }
 
 .parent {
   margin-top: 4px;
@@ -500,3 +507,86 @@ body {
   #foot { padding: 6px 16px 8px; }
   .next { height: 56px; }
 }
+
+/* ------------------------------------------------------- letters unit */
+
+.partlist { display: grid; gap: 10px; width: 100%; max-width: 520px; }
+
+.partcard {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: var(--card); border: 2px solid var(--line); border-radius: var(--r-md);
+  padding: 12px 16px; min-height: 64px; cursor: pointer; text-align: start;
+  font-family: inherit; color: var(--ink); box-shadow: 0 4px 0 rgba(38, 54, 79, .06);
+  -webkit-tap-highlight-color: transparent;
+}
+.partcard:active { transform: translateY(2px); box-shadow: none; }
+.partname { font-size: clamp(15px, 3.6vmin, 19px); font-weight: 800; }
+.partletters { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+.lp {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 28px; height: 28px; border-radius: 9px; background: var(--sky);
+  font-size: 15px; font-weight: 800; color: var(--ink);
+}
+
+.linkbtn {
+  background: none; border: 0; padding: 6px 8px; font-family: inherit; cursor: pointer;
+  font-size: clamp(12px, 3vmin, 15px); font-weight: 700; color: #7A8AA6; text-decoration: underline;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.letterrow { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 92vw; }
+.chipletter {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: clamp(38px, 10vmin, 56px); height: clamp(38px, 10vmin, 56px);
+  border-radius: 14px; background: var(--card); border: 2px solid var(--line);
+  font-size: clamp(20px, 5.4vmin, 30px); font-weight: 800; color: var(--ink);
+}
+
+.bigletter {
+  background: var(--card); border: 3px solid var(--line); border-radius: 28px;
+  width: clamp(120px, 34vmin, 200px); height: clamp(120px, 34vmin, 200px);
+  display: flex; align-items: center; justify-content: center;
+  font-family: inherit; font-size: clamp(64px, 18vmin, 120px); font-weight: 800;
+  color: var(--ink); cursor: pointer; box-shadow: 0 6px 0 rgba(38, 54, 79, .07);
+  -webkit-tap-highlight-color: transparent;
+}
+.bigletter:active { transform: translateY(3px); box-shadow: none; }
+.lname { font-size: clamp(20px, 5.2vmin, 30px); font-weight: 800; color: var(--ink); }
+
+.soundchip {
+  display: inline-flex; align-items: center; gap: 8px; font-family: inherit; cursor: pointer;
+  background: #EAF7F0; border: 2px solid #BEE6D0; border-radius: 999px;
+  padding: 8px 16px; font-size: clamp(18px, 4.4vmin, 24px); font-weight: 800; color: #1B8249;
+  -webkit-tap-highlight-color: transparent;
+}
+.soundchip i { font-style: normal; font-size: clamp(11px, 2.8vmin, 14px); font-weight: 700; color: #4E8F6C; }
+
+.wordcard {
+  display: inline-flex; align-items: center; gap: 10px; font-family: inherit; cursor: pointer;
+  background: var(--card); border: 2px solid var(--line); border-radius: 20px;
+  padding: 10px 18px; box-shadow: 0 4px 0 rgba(38, 54, 79, .06);
+  -webkit-tap-highlight-color: transparent;
+}
+.wordcard:active { transform: translateY(2px); box-shadow: none; }
+.wordemoji { font-size: clamp(28px, 8vmin, 44px); line-height: 1; }
+.wordtext { font-size: clamp(18px, 4.6vmin, 26px); font-weight: 800; color: var(--ink); }
+
+.bigtarget {
+  font-size: clamp(56px, 16vmin, 100px); font-weight: 800; color: var(--ink); line-height: 1;
+}
+.optletter { font-size: clamp(40px, 11vmin, 64px); font-weight: 800; color: var(--ink); line-height: 1; }
+
+.wordbig { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.wordbig .wordemoji { font-size: clamp(56px, 16vmin, 90px); }
+
+.seqrow { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.seqletter {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: clamp(40px, 11vmin, 58px); height: clamp(40px, 11vmin, 58px);
+  border-radius: 14px; background: var(--card); border: 2px solid var(--line);
+  font-size: clamp(22px, 6vmin, 32px); font-weight: 800; color: var(--ink);
+}
+.seqletter.is-blank { background: #FFF3D6; border-style: dashed; border-color: #E8C36A; color: #C08A1E; }
+
+.learned-chip .lchip { font-size: clamp(18px, 4.4vmin, 24px); }
+.learned-chip .lchipname { font-size: clamp(11px, 2.8vmin, 13px); font-weight: 700; color: var(--ink-soft); }

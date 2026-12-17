@@ -54,6 +54,7 @@
       parentBody: 'الدرس بيشتغل على أي موبايل من غير تحميل. الصوت كله مسجّل وجاهز، فمش محتاج أي صوت على الجهاز: زرار EN بيغيّر اللغة، وزرار السماعة بيعيد الكلام، والكلام مكتوب تحت على الشاشة.',
       home: 'من الأول',
       repeat: 'اسمع تاني',
+      nextLesson: 'الدرس التاني: الحروف',
       soundOn: 'الصوت شغال',
       noSound: 'الصوت مش شغال — الكلام مكتوب على الشاشة',
       tapSun: 'دوس عليّ'
@@ -97,6 +98,7 @@
       parentBody: 'This lesson runs on any phone with no download. Every line is a recorded clip, so it never needs a voice on the device: the EN button switches language, the speaker button repeats the line, and the words are written under the screen.',
       home: 'Start over',
       repeat: 'Say it again',
+      nextLesson: 'Lesson two: letters',
       soundOn: 'Sound is on',
       noSound: 'Sound is off — the words are written on screen',
       tapSun: 'Tap me'
@@ -233,16 +235,18 @@
           requestAnimationFrame(tick);
         })();
       };
-      var seeked = false;
+      var started = false;
       var afterSeek = function () {
-        if (seeked) return; seeked = true;
-        a.removeEventListener('seeked', afterSeek);
+        if (started) return;
+        started = true;
+        try { a.removeEventListener('seeked', afterSeek); } catch (e) {}
         begin();
       };
       var doSeek = function () {
+        if (Math.abs(a.currentTime - start) < 0.04) { afterSeek(); return; }
         a.addEventListener('seeked', afterSeek);
         try { a.currentTime = start; } catch (e) { afterSeek(); return; }
-        setTimeout(afterSeek, 350);
+        setTimeout(afterSeek, 1500);
       };
       if (a.readyState >= 1) {
         doSeek();
@@ -620,6 +624,7 @@
           '<div class="learned">' + chips + '</div>' +
           '<div class="learned"><span class="learned-chip wide"><span class="numeral small">1 2 3 4 5 6 7 8 9 10</span></span></div>' +
           '<button class="again" data-act="again">' + t().again + '</button>' +
+          '<a class="again nextlesson" href="letters.html">' + t().nextLesson + '</a>' +
           '<div class="parent"><h3>' + t().parentTitle + '</h3><p>' + t().parentBody + '</p></div>' +
           '</div>'
         );
