@@ -1,11 +1,12 @@
 # تعلّم مع نور — KG2 lessons
 
-Two lessons for a five-year-old, Arabic and English, every spoken line recorded.
+Three lessons for a five-year-old, Arabic and English, every spoken line recorded.
 
 Live: https://tasleeha.github.io/kg2-learn/
 
 - `index.html` + `app.js` + `styles.css` — unit one: shapes and numbers 1–10.
 - `letters.html` + `letters.js` — unit two: the letters, eight short parts (four Arabic, four English).
+- `colors.html` + `colors.js` — unit three: the colours and the numbers 11 to 20.
 
 ## How the site works
 
@@ -15,6 +16,7 @@ Every spoken line is a recorded clip inside one MP3 per language, back to back:
 
 - `ar.mp3` + `en.mp3` + `times.json` — unit one (47 lines each).
 - `letters-ar.mp3` + `letters-en.mp3` + `letters-times.json` — unit two (113 and 107 lines).
+- `colors-ar.mp3` + `colors-en.mp3` + `colors-times.json` — unit three (69 lines each).
 
 The index maps each line id to `[start_ms, duration_ms, text]`. The player seeks to the
 line, plays it, and stops itself at the end. Nothing calls the browser's speech API, so the
@@ -33,9 +35,14 @@ The scripts in this folder produced the sprites. They need Python 3, ffmpeg, and
   the part split, and the lines for unit two.
 - `build_letters.py` — records unit two the same way, writes `letters-times.json`, and
   writes the JS tables (`LETTERS`, `PARTS`) that are pasted at the top of `letters.js`.
+- `colors_data.py` — the colour table (name in both languages, friendly shape, colour,
+  an example a child knows) and the numbers 11 to 20, plus the lines for unit three.
+- `build_colors.py` — records unit three the same way, writes `colors-times.json`, and
+  writes the JS tables (`COLOURS`, `NUMS`) that are pasted at the top of `colors.js`.
 
-Paths at the top of each script (`OUT`, `SITE`) are absolute; point them at your checkout
-before running.
+Paths at the top of `build.py` (`OUT`, `SITE_AUDIO`) and `build_letters.py` (`OUT`, `SITE`)
+are absolute; point them at your checkout before running. `build_colors.py` writes into the
+folder it sits in and keeps its scratch files in `/tmp/kg2/cbuild`.
 
 Voices: `ar-EG-SalmaNeural` for Arabic and `en-US-AvaNeural` for English, both at `-10%`.
 Each clip is trimmed of silence at both ends, lifted 3 dB with a limiter, and padded with
@@ -51,5 +58,5 @@ re-run the build, because the audio is recorded, not generated at runtime.
 
 - The pictures on the letter word cards are emoji, so they render with the phone's emoji
   font. All of them are Emoji 11 or older.
-- `app.js` and `letters.js` each carry the same small audio player; it is duplicated on
-  purpose so each lesson is a single self-contained file.
+- `app.js`, `letters.js` and `colors.js` each carry the same small audio player; it is
+  duplicated on purpose so each lesson is a single self-contained file.

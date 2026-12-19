@@ -103,7 +103,7 @@ var PARTS = {
       g1Title: 'هات الحرف',
       g2Title: 'أول حرف',
       g3Title: 'كمّل الحروف',
-      nextUnit: 'الدرس الجاي قريب: الكلمات',
+      nextUnit: 'الدرس التالت: الألوان والأرقام',
       back: 'الرجوع للحروف',
       finishSay: 'شاطر جداً! اتعلمت حروف جديدة، وخدت {s}.',
       starWords: {
@@ -133,7 +133,7 @@ var PARTS = {
       g1Title: 'Find the letter',
       g2Title: 'First letter',
       g3Title: 'Finish the line',
-      nextUnit: 'Next lesson coming: words',
+      nextUnit: 'Lesson three: colours and numbers',
       back: 'Back to the parts',
       finishSay: 'Great job! You learned new letters. You got {s}.',
       starWords: {
@@ -394,6 +394,7 @@ var PARTS = {
           '<div class="partlist">' + cards + '</div>' +
           '<button class="linkbtn" data-act="switchlang">' + t().other + '</button>' +
           '<a class="linkbtn" href="index.html">' + t().backShapes + '</a>' +
+          '<a class="linkbtn" href="colors.html">' + t().nextUnit + '</a>' +
           '</div>');
       },
       say: function () { return 'menu'; }
@@ -605,6 +606,7 @@ var PARTS = {
             ? '<button class="again" data-act="nextpart">' + t().partNext + '</button>'
             : '<button class="again" data-act="menu">' + t().pickPart + '</button>') +
           '<button class="linkbtn" data-act="menu">' + t().pickPart + '</button>' +
+          '<a class="again nextlesson" href="colors.html">' + t().nextUnit + '</a>' +
           '<div class="parent"><h3>' + t().parentTitle + '</h3><p>' + t().parentBody + '</p></div>' +
           '</div>');
       },
